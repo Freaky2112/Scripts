@@ -25,6 +25,8 @@
     alias cls="clear"
     # cd  ..
     alias ..='cd ..'
+    # micro editor
+    alias edit="micro"
     # sudo prompt 
     alias sudo='sudo_random'  
     # ls aliases
