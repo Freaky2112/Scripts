@@ -171,6 +171,13 @@ if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
 fi
 
+ # Load all files inside ~/.bash_aliases.d and its subfolders
+if [ -d "$HOME/.bash_aliases.d" ]; then
+    while IFS= read -r -d '' file; do
+        source "$file"
+    done < <(find "$HOME/.bash_aliases.d" -type f -print0 | sort -z)
+ fi
+
 # enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
