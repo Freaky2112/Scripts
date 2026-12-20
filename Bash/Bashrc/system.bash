@@ -22,3 +22,7 @@ alias failed="systemctl --failed"
 alias dmesg="sudo dmesg --color=always"
 alias pci="lspci"
 alias usb="lsusb"
+
+# Editor
+alias edit="micro"
+alias e="micro"
