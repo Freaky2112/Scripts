@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    name: Shell scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Picks scripts by shebang, since many have no .sh extension
+      - name: Syntax check and ShellCheck
+        run: |
+          mapfile -d '' scripts < <(
+            git ls-files -z | while IFS= read -r -d '' f; do
+              head -n1 "$f" | grep -aqE '^#!.*\b(ba)?sh\b' && printf '%s\0' "$f"
+            done
+          )
+          echo "Checking ${#scripts[@]} scripts"
+          status=0
+          for f in "${scripts[@]}"; do
+            bash -n "$f" || status=1
+          done
+          shellcheck --severity=error "${scripts[@]}" || status=1
+          exit "$status"
+
+  python-and-config:
+    name: Python and config files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Syntax errors and undefined names only
+      - name: Ruff
+        run: pipx run ruff==0.17.8 check --isolated --select E9,F63,F7,F82 .
+
+      - name: Validate JSON
+        run: |
+          status=0
+          while IFS= read -r -d '' f; do
+            python3 -m json.tool "$f" > /dev/null || { echo "::error file=$f::Invalid JSON"; status=1; }
+          done < <(git ls-files -z '*.json')
+          exit "$status"
