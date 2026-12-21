@@ -1,0 +1,48 @@
+filetype: markdown
+
+detect:
+    filename: "\\.(md|mkd|mkdn|markdown)$"
+
+rules:
+    # Fenced shell snippets.
+    - default:
+        start: "^```(bash|sh)\\s*$"
+        end: "^```\\s*$"
+        rules:
+            - include: "shell"
+
+    # Fenced YAML snippets, including Docker Compose.
+    - default:
+        start: "^```(yaml|yml)\\s*$"
+        end: "^```\\s*$"
+        rules:
+            - include: "yaml"
+
+    # Fenced HTML and CSS snippets.
+    - default:
+        start: "^```html\\s*$"
+        end: "^```\\s*$"
+        rules:
+            - include: "html"
+    - default:
+        start: "^```css\\s*$"
+        end: "^```\\s*$"
+        rules:
+            - include: "css"
+
+    - comment: "^\\s*<!--.*-->\\s*$"
+    - preproc: "^#{1,6}\\s+.*$"
+    - statement: "^\\s*>.*$"
+    - special: "^\\s*([-*_]){3,}\\s*$"
+    - constant.string: "`[^`]+`"
+    - constant.string: "\\*\\*[^*]+\\*\\*"
+    - constant: "\\*[^*]+\\*"
+    - underlined: "\\[[^]]+\\]\\([^)]*\\)"
+    - constant.string.url: "https?://[^ )>]+"
+    - symbol: "^\\s*[-*+]\\s+"
+    - symbol: "^\\s*[0-9]+\\.\\s+"
+
+    # Jekyll front matter keys and Liquid tags.
+    - type: "^(layout|title|subtitle|date|categories|category|tags|permalink|author|image|description|excerpt|published|toc|pin):"
+    - special: "\\{%.*?%\\}"
+    - identifier: "\\{\\{.*?\\}\\}"

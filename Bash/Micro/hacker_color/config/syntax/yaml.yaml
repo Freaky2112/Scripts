@@ -1,0 +1,30 @@
+filetype: yaml
+
+detect:
+    filename: "\\.ya?ml$"
+    header: "%YAML"
+
+rules:
+    - constant.number: "\\b[0-9]+(\\.[0-9]+)*\\b"
+    - constant.bool: "\\b(true|True|TRUE|false|False|FALSE|yes|no|on|off|null)\\b"
+    - symbol: "(^[ \\t]*- |[|>][-+]?[ \\t]*$|[\\[\\]{},])"
+    - identifier: "[&*][A-Za-z0-9_-]+"
+    - type: "^[ \\t]*(- )?[A-Za-z0-9_./-]+:([ \\t]|$)"
+    - preproc: "!(secret|include[A-Za-z_]*|env_var|input)\\b"
+    - special: "^(---|\\.\\.\\.)"
+    - special: "\\$\\{[^}]+\\}"
+    - constant.string:
+        start: "\""
+        end: "\""
+        skip: "\\\\."
+        rules:
+            - special: "\\$\\{[^}]+\\}"
+    - constant.string:
+        start: "'"
+        end: "'"
+        rules: []
+    - comment:
+        start: "(^|[ \\t])#"
+        end: "$"
+        rules:
+            - todo: "(TODO|FIXME|XXX):?"
