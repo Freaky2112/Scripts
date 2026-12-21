@@ -11,4 +11,4 @@ else
     echo -e "Disk usage is only \e[38;5;40m${usage}%!"
     echo -e "\033[037m"
     echo "Your are good for a little more"
-# fi
+fi
