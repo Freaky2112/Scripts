@@ -15,6 +15,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Syntax check sourced files (bash -n)
+      - name: Syntax check sourced files
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          while IFS= read -r -d '' f; do
+            bash -n "$f" || status=1
+          done < <(git ls-files -z '*.bash' '*bash_aliases')
+          exit "$status"
+
       # Picks scripts by shebang, since many have no .sh extension
       - name: Syntax check and ShellCheck
         run: |
